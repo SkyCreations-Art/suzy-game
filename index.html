@@ -160,6 +160,24 @@ button {
     RECYCLE BIN
   </button>
 
+  <script>
+function openWindow(id) {
+    const windowElement = document.getElementById(id);
+
+    if (windowElement) {
+        windowElement.style.display = "block";
+    }
+}
+
+function closeWindow(id) {
+    const windowElement = document.getElementById(id);
+
+    if (windowElement) {
+        windowElement.style.display = "none";
+    }
+}
+</script>
+
   <button class="icon" onclick="openWindow('internet')">
     <span>🌐</span>
     THE INTERNET
