@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUZY</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #77b8d9;
+  color: white;
+}
+
+#desktop {
+  height: 100vh;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, #6cb9e4, #bd91df);
+}
+
+.icon {
+  display: block;
+  margin: 20px;
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+}
+
+.icon span {
+  display: block;
+  font-size: 40px;
+}
+
+.window {
+  display: none;
+  position: absolute;
+  top: 12%;
+  left: 15%;
+  width: 70%;
+  max-height: 75%;
+  overflow: auto;
+  background: white;
+  color: #222;
+  border: 3px solid #555;
+  box-shadow: 5px 5px 15px #3338;
+  z-index: 5;
+}
+
+.titlebar {
+  background: #354b70;
+  color: white;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.content {
+  padding: 20px;
+}
+
+input {
+  padding: 10px;
+  width: 70%;
+  max-width: 350px;
+}
+
+button {
+  cursor: pointer;
+}
+
+.action {
+  padding: 10px;
+  background: #ff88ba;
+  border: none;
+  border-radius: 6px;
+}
+
+#suzy {
+  display: none;
+  position: absolute;
+  bottom: 45px;
+  right: 8%;
+  text-align: center;
+  z-index: 3;
+}
+
+#character {
+  font-size: 90px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+}
+
+#bubble {
+  background: white;
+  color: #333;
+  border: 2px solid pink;
+  border-radius: 15px;
+  padding: 12px;
+  margin-bottom: 12px;
+  max-width: 250px;
+}
+
+#chatBox {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: min(340px, 90%);
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 6;
+}
+
+#messages {
+  height: 130px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+#chatInput {
+  width: 70%;
+}
+
+#taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #23334b;
+  padding: 9px;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="desktop">
+
+  <button class="icon" onclick="openWindow('recycle')">
+    <span>🗑️</span>
+    RECYCLE BIN
+  </button>
+
+  <button class="icon" onclick="openWindow('internet')">
+    <span>🌐</span>
+    THE INTERNET
+  </button>
+
+  <div id="recycle" class="window">
+    <div class="titlebar">
+      RECYCLE BIN
+      <button onclick="closeWindow('recycle')">X</button>
+    </div>
+    <div class="content">
+      This folder is empty.
+    </div>
+  </div>
+
+  <div id="internet" class="window">
+    <div class="titlebar">
+      THE INTERNET
+      <button onclick="closeWindow('internet')">X</button>
+    </div>
+
+    <div class="content">
+      <h2>🌐 Welcome to the Internet!</h2>
+      <input id="search" placeholder="Search the internet..."
+             onkeydown="if(event.key==='Enter') searchInternet()">
+      <button class="action" onclick="searchInternet()">Search</button>
+
+      <div id="results"></div>
+    </div>
+  </div>
+
+  <div id="suzy">
+
+    <div id="bubble">
+      Hi friend! :D
+    </div>
+
+    <div id="character" onclick="toggleChat()">
+      👧
+    </div>
+
+    <div>🌈 SUZY 🌈</div>
+
+  </div>
+
+  <div id="chatBox">
+    <h3>💗 Chat with Suzy</h3>
+
+    <div id="messages"></div>
+
+    <input id="chatInput" placeholder="Say something..."
+           onkeydown="if(event.key==='Enter') sendMessage()">
+
+    <button onclick="sendMessage()">Send</button>
+    <button onclick="toggleChat()">Close</button>
+  </div>
+
+  <div id="taskbar">
+    🖥️ SUZY OS
+  </div>
+
+</div>
+
+<script>
+
+let installed = false;
+let friendship = 0;
+
+function openWindow(id) {
+  document.getElementById(id).style.display = "block";
+}
+
+function closeWindow(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function searchInternet() {
+  const query = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const results = document.getElementById("results");
+
+  if (query.includes("suzy")) {
+    results.innerHTML = `
+      <h3>🌈 SUZY: Your Virtual Friend!</h3>
+      <p>Looking for a new best friend?</p>
+      <p>Meet Suzy! She's always happy to see you!</p>
+      <button class="action" onclick="installSuzy()">
+        Meet Suzy!
+      </button>
+    `;
+  } else {
+    results.textContent =
+      "No results found. Try searching for something else!";
+  }
+}
+
+function installSuzy() {
+  if (installed) return;
+
+  installed = true;
+
+  closeWindow("internet");
+
+  document.getElementById
